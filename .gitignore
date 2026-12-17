@@ -3,7 +3,7 @@ node_modules/
 *.log
 *.out
 *.toc
-.DS_Store
-rapport_projet1.tex
+*.tex
 logo_estlc.png
 RAPPORT.md
+.DS_Store
