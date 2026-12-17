@@ -1,0 +1,149 @@
+/* styles/login.css
+   Page de connexion / création de compte style Instagram Web.
+   Utilisé par components/Login.jsx. */
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: var(--surface);
+}
+
+.login-stack {
+  display: flex;
+  width: min(100%, 360px);
+  flex-direction: column;
+  gap: 10px;
+  animation: panel-in .2s ease-out;
+}
+
+.login-card,
+.login-switch-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 34px 28px;
+  text-align: center;
+}
+
+.brand-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--ig-gradient);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(220, 39, 67, .22);
+}
+
+.login-wordmark {
+  margin: 14px 0 6px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--text);
+}
+
+.login-description {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.login-fields {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.login-fields input:focus {
+  border-color: #a8a8a8;
+  background: var(--bg);
+  outline: 0;
+}
+
+.login-submit {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 14px;
+  border-radius: 8px;
+}
+
+.login-or {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-or span {
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.login-security-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.login-security-note.encrypted { color: #385185; }
+.login-security-note.unencrypted { color: var(--danger); }
+
+.login-error {
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff0f1;
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.login-switch-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 20px 18px;
+  font-size: 14px;
+}
+
+.auth-mode-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.auth-mode-toggle:hover { color: var(--accent-hover); }

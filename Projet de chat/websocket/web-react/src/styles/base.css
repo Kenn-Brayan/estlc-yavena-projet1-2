@@ -1,0 +1,78 @@
+/* styles/base.css
+   Variables CSS Instagram Web, reset, boutons et animations partagés.
+   Utilisé par tous les composants via les classes .button, .eyebrow et :root. */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #000000;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #efefef;
+  --border: #dbdbdb;
+  --text: #000000;
+  --muted: #737373;
+  --accent: #0095f6;
+  --accent-hover: #1877f2;
+  --danger: #ed4956;
+  --online: #1cd14f;
+  --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  --bubble-sent: linear-gradient(135deg, #3797f0 0%, #5851db 60%, #833ab4 100%);
+  --bubble-received: #efefef;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .14);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); font-size: 14px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; user-select: none; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid rgba(0, 149, 246, .45); outline-offset: 2px; }
+
+.button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .15s ease, opacity .15s ease, transform .12s ease;
+}
+.button:active:not(:disabled) { transform: scale(.98); }
+.button-primary { background: var(--accent); color: #ffffff; }
+.button-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.button-light { background: var(--surface-2); color: var(--text); }
+.button-light:hover:not(:disabled) { background: #e2e2e2; }
+.button-danger { background: var(--danger); color: #ffffff; }
+.button-danger:hover:not(:disabled) { background: #d63643; }
+
+.icon-button {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  transition: background .15s ease, transform .12s ease;
+}
+.icon-button:hover { background: var(--surface-2); }
+.icon-button:active { transform: scale(.95); }
+
+.eyebrow { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+@keyframes panel-in { from { opacity: 0; transform: translateY(5px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes drawer-in { from { transform: translateX(18px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes message-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }

@@ -1,0 +1,131 @@
+/* styles/modals.css
+   Fenêtres modales Instagram Web : Nouveau message et Nouveau groupe.
+   Utilisé par components/NewGroupModal.jsx et NewChatModal.jsx. */
+.modal-backdrop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .65);
+  animation: fade-in .15s ease-out;
+}
+
+.group-modal {
+  width: min(100%, 480px);
+  max-height: min(86vh, 640px);
+  overflow: auto;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  animation: panel-in .18s ease-out;
+}
+
+.group-modal > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 16px 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.group-modal h2 { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+
+.type-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+}
+.type-choice {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  transition: border-color .15s ease, background .15s ease;
+}
+.type-choice:hover { border-color: var(--accent); background: #f5faff; }
+.choice-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 18px;
+}
+.type-choice > strong { font-size: 14px; }
+.type-choice > span:last-child { color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+.step-content { padding: 16px 20px 20px; }
+.step-content > label { display: block; margin-bottom: 8px; color: var(--text); font-size: 13px; font-weight: 600; }
+.step-content > input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+.step-content > input:focus { border-color: #a8a8a8; background: var(--bg); outline: 0; }
+
+.modal-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-search-row span { font-size: 14px; font-weight: 600; color: var(--text); }
+.modal-search-row input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.modal-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.modal-actions .button-primary { flex: 1; }
+
+.member-list {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.member-option {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #f2f2f2;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.member-option:last-child { border-bottom: 0; }
+.member-option span:nth-child(2) { flex: 1; }
+.member-option input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.new-chat-modal { width: min(100%, 440px); }
+.new-chat-modal .member-list { border: 0; border-radius: 0; max-height: 340px; }
+.new-chat-option { width: 100%; border: 0; border-bottom: 1px solid #f2f2f2; background: var(--bg); text-align: left; }
+.new-chat-option:hover { background: var(--surface); }

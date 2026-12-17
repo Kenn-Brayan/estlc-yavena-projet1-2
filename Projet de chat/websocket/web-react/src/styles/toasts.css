@@ -1,0 +1,33 @@
+/* styles/toasts.css
+   Notifications temporaires sombres en pilule façon Instagram Web.
+   Utilisé par components/common.jsx (ToastStack). */
+.toast-stack {
+  position: fixed;
+  z-index: 40;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  width: min(360px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #262626;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  color: #ffffff;
+  font-size: 13px;
+  animation: toast-in .18s ease-out;
+}
+.toast i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--accent); }
+.toast-error i { background: var(--danger); }
+.toast-join i { background: var(--accent); }
+.toast-leave i { background: #f59e0b; }
+.toast-success i { background: var(--online); }

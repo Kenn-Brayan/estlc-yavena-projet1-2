@@ -6,4 +6,11 @@ node_modules/
 *.tex
 logo_estlc.png
 RAPPORT.md
+data/
+*.sqlite
+*.db
+dist/
+.env
+.env.local
 .DS_Store
+Thumbs.db

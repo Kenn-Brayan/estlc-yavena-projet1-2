@@ -1,0 +1,284 @@
+/* styles/group-info.css
+   Panneau latéral « Détails » style Instagram Web, menu d'actions membre et modale empilée.
+   Utilisé par components/GroupInfoDrawer.jsx. */
+.app-shell.group-info-open {
+  grid-template-columns: 72px 360px minmax(0, 1fr) 340px;
+}
+
+.menu-popover > button.danger-item,
+.member-menu-popover > button.danger-item {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.group-info-drawer {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  animation: drawer-in .2s ease-out;
+}
+
+.group-info-header {
+  display: flex;
+  min-height: 75px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.group-info-header strong { font-size: 16px; font-weight: 700; }
+
+.group-info-scroll {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.group-info-section {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+}
+
+.group-info-hero {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+.avatar-large { width: 64px; height: 64px; flex-basis: 64px; font-size: 24px; }
+.group-info-hero h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.group-info-subtitle { margin: 0 0 4px; color: var(--muted); font-size: 12px; }
+.group-info-owner-line { color: var(--muted); font-size: 12px; }
+.group-info-owner-line strong { color: var(--text); }
+
+.group-info-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px 8px;
+}
+.group-info-section-head > span { font-size: 14px; font-weight: 700; }
+
+.text-action-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.text-action-btn:hover { color: var(--accent-hover); }
+
+.add-member-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 20px 14px;
+}
+.add-member-form select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+.add-member-form .button { align-self: flex-end; min-height: 32px; padding: 6px 14px; font-size: 13px; }
+
+.group-member-list,
+.group-banned-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 10px;
+}
+
+.group-member-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  transition: background .12s ease;
+}
+.group-member-row:hover { background: var(--surface); }
+.group-member-row .presence { width: 11px; height: 11px; border-width: 2px; }
+
+.group-member-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.group-member-copy strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group-member-copy span { color: var(--muted); font-size: 12px; }
+
+.owner-badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.member-menu-anchor { position: relative; flex: 0 0 auto; }
+.member-chevron {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.member-chevron:hover { background: var(--surface-2); color: var(--text); }
+
+.member-menu-popover {
+  position: absolute;
+  z-index: 15;
+  top: 34px;
+  right: 0;
+  display: grid;
+  width: 188px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  animation: panel-in .15s ease-out;
+}
+.member-menu-popover > button {
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+}
+.member-menu-popover > button:hover { background: var(--surface); }
+
+.group-banned-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+}
+.group-banned-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.group-banned-copy strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.group-banned-copy span { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
+.activity-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.activity-toggle:hover { background: var(--surface); }
+
+.group-activity-list {
+  display: flex;
+  max-height: 220px;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 0 20px 14px;
+}
+.group-activity-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-2);
+}
+.group-activity-item p { margin: 0; color: #262626; font-size: 12px; line-height: 1.4; }
+.group-activity-item time { flex: 0 0 auto; color: var(--muted); font-size: 10px; }
+.group-info-muted { margin: 0; color: var(--muted); font-size: 12px; }
+
+.group-info-footer {
+  flex: 0 0 auto;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.leave-group-button {
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.leave-group-button:hover { background: #fff5f6; }
+
+/* Modale de confirmation empilée Instagram */
+.ig-confirm-dialog {
+  width: min(100%, 380px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: panel-in .18s ease-out;
+}
+.ig-confirm-body { padding: 24px 24px 18px; }
+.ig-confirm-body h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.ig-confirm-body p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.ig-confirm-body input {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ig-confirm-actions {
+  display: flex;
+  flex-direction: column;
+}
+.ig-confirm-actions button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+.ig-confirm-actions button:hover { background: var(--surface); }
+.ig-confirm-actions .ig-confirm-danger { color: var(--danger); font-weight: 700; }
+.ig-confirm-actions .ig-confirm-primary { color: var(--accent); font-weight: 700; }

@@ -1,0 +1,81 @@
+/* styles/responsive.css
+   Adaptations mobiles et tablettes pour la coquille Instagram Web.
+   S'applique à l'ensemble des composants. */
+@media (max-width: 1200px) {
+  .app-shell.group-info-open { grid-template-columns: 72px 360px minmax(0, 1fr); }
+  .group-info-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 15;
+    width: min(360px, 100vw);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, .14);
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell,
+  .app-shell.group-info-open {
+    display: block;
+  }
+  .sidebar.ig-inbox,
+  .chat-pane {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+  }
+  .sidebar.ig-inbox {
+    border-right: 0;
+    padding-bottom: 58px;
+  }
+  .chat-pane { display: none; }
+  .app-shell.mobile-thread-open .sidebar.ig-inbox { display: none; }
+  .app-shell.mobile-thread-open .chat-pane { display: flex; }
+  .app-shell.mobile-thread-open .nav-rail { display: none; }
+
+  .mobile-only-btn { display: inline-grid; }
+  .back-button { display: inline-grid; }
+
+  .nav-rail {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 14;
+    height: 58px;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 12px;
+    border-top: 1px solid var(--border);
+    border-right: 0;
+  }
+  .nav-logo-btn,
+  .nav-rail-bottom { display: none; }
+  .nav-rail-items {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .message-list { padding: 14px; }
+  .composer-wrap { padding: 10px 12px 14px; }
+  .message-bubble { max-width: 84%; }
+}
+
+@media (max-width: 520px) {
+  .sidebar-header { padding: 10px 12px 6px 16px; }
+  .chat-header { padding: 10px 12px; min-height: 64px; }
+  .type-choices { grid-template-columns: 1fr; }
+  .type-choice { min-height: 120px; }
+  .raw-drawer { width: 100%; padding: 18px; }
+  .raw-columns { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

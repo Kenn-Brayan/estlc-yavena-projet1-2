@@ -1,0 +1,286 @@
+/* styles/chat.css
+   Zone de conversation Instagram Direct : fond blanc, en-tête épuré, bulles dégradées et composer pilule.
+   Utilisé par components/ChatWindow.jsx, MessageBubble.jsx et InviteCard.jsx. */
+.chat-pane {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.chat-header {
+  z-index: 2;
+  display: flex;
+  min-height: 75px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.chat-header-trigger,
+.chat-header-static {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-header-trigger {
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition: background .15s ease;
+}
+.chat-header-trigger:hover { background: var(--surface); }
+
+.chat-heading {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+.chat-heading strong {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-heading span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; }
+.back-button { display: none; font-size: 26px; }
+
+.invite-popover {
+  position: absolute;
+  z-index: 8;
+  top: 68px;
+  right: 20px;
+  display: flex;
+  width: min(320px, calc(100vw - 36px));
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  animation: panel-in .16s ease-out;
+}
+.invite-popover label { color: var(--text); font-size: 13px; font-weight: 700; }
+.invite-popover select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+.invite-popover .button { align-self: flex-end; font-size: 13px; }
+.invite-empty { margin: 2px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.reconnect-banner {
+  z-index: 2;
+  padding: 8px 16px;
+  background: #fff3c4;
+  color: #6b530b;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.message-list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 20px clamp(16px, 3vw, 36px);
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+.thread-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 16px 26px;
+  text-align: center;
+}
+.thread-intro h3 { margin: 12px 0 4px; font-size: 18px; font-weight: 700; }
+.thread-intro p { margin: 0; color: var(--muted); font-size: 13px; }
+.thread-intro-btn { margin-top: 14px; min-height: 32px; padding: 6px 14px; font-size: 13px; }
+
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: message-in .16s ease-out;
+}
+.message-row.sent { justify-content: flex-end; }
+.message-row.received { justify-content: flex-start; }
+
+.message-avatar { flex: 0 0 28px; margin-bottom: 14px; }
+
+.message-bubble {
+  display: flex;
+  max-width: min(72%, 520px);
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 15px;
+  border-radius: 22px;
+  background: var(--bubble-received);
+  color: var(--text);
+}
+.message-bubble.sent {
+  background: var(--bubble-sent);
+  color: #ffffff;
+}
+.message-bubble p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.message-bubble time {
+  align-self: flex-end;
+  font-size: 10px;
+  opacity: .68;
+}
+.message-bubble.received time { color: var(--muted); opacity: 1; }
+
+.message-sender {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.invitation-bubble {
+  max-width: min(78%, 360px);
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+}
+.invitation-actions { display: flex; gap: 8px; margin-top: 8px; }
+.invitation-actions .button { flex: 1; min-height: 32px; padding: 6px 12px; font-size: 13px; }
+.invitation-bubble small { color: var(--muted); font-size: 12px; }
+
+.system-message {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+.system-message span {
+  max-width: 85%;
+  padding: 4px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Composer pilule Instagram */
+.composer-wrap {
+  padding: 12px 20px 18px;
+  background: var(--bg);
+}
+.composer-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--bg);
+  transition: border-color .15s ease;
+}
+.composer-pill:focus-within { border-color: #a8a8a8; }
+.composer-pill input {
+  min-width: 0;
+  height: 36px;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+.composer-send-link {
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.composer-send-link:hover:not(:disabled) { color: var(--accent-hover); }
+
+/* État vide Instagram Direct */
+.empty-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  background: var(--bg);
+  text-align: center;
+}
+.empty-ig-circle {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.empty-chat h2 { margin: 0; font-size: 20px; font-weight: 500; }
+.empty-chat p { max-width: 340px; margin: 0 0 8px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+.empty-state {
+  display: flex;
+  min-height: 140px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  color: var(--text);
+  text-align: center;
+}
+.empty-state strong { font-size: 14px; }
+.empty-state p { margin: 0; color: var(--muted); font-size: 13px; }
+.empty-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+}
