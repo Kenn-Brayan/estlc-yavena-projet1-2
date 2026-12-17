@@ -59,8 +59,6 @@ droits-datalog/
 ├── package.json                 # Dépendances (@maelys-dev/datalog, mocha) et scripts npm
 ├── package-lock.json
 ├── rapport_projet1.pdf          # Rapport technique complet (21 pages)
-├── rapport_projet1.tex          # Source LaTeX du rapport
-├── logo_estlc.png               # Logo Université d'Ébolowa / ESTLC pour le rapport
 ├── src/
 │   ├── client.js                # Client TCP de test
 │   ├── common/policy/
@@ -103,4 +101,3 @@ npm run client -- carol
 ## Rapport du projet
 
 - **Version PDF :** [`rapport_projet1.pdf`](./rapport_projet1.pdf)
-- **Source LaTeX :** [`rapport_projet1.tex`](./rapport_projet1.tex) (accompagnée de [`logo_estlc.png`](./logo_estlc.png) pour compilation sous Overleaf / `pdflatex`)
