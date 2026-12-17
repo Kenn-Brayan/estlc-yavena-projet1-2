@@ -1,0 +1,883 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{listings}
+
+\definecolor{primaryblue}{RGB}{20,50,90}
+\definecolor{accentred}{RGB}{160,30,30}
+\definecolor{codebg}{RGB}{247,248,250}
+\definecolor{codecomment}{RGB}{100,110,125}
+\definecolor{codekeyword}{RGB}{20,50,90}
+\definecolor{codestring}{RGB}{150,40,40}
+
+\lstdefinelanguage{JavaScript}{
+  keywords={const, let, var, function, async, await, return, if, else, for, of, in, try, catch, finally, throw, new, true, false, null, undefined, typeof, require, module, exports},
+  keywordstyle=\color{codekeyword}\bfseries,
+  ndkeywords={Map, Set, Object, Array, Promise, Error, JSON, console, process, Number},
+  ndkeywordstyle=\color{accentred}\bfseries,
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`
+}
+
+\lstdefinelanguage{Datalog}{
+  keywords={not, count},
+  keywordstyle=\color{codekeyword}\bfseries,
+  sensitive=true,
+  comment=[l]{\%},
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  morestring=[b]"
+}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{primaryblue!35},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  aboveskip=8pt,
+  belowskip=10pt,
+  literate=
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+    {à}{{\`a}}1 {â}{{\^a}}1 {ä}{{\"a}}1
+    {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1
+    {î}{{\^i}}1 {ï}{{\"i}}1
+    {ô}{{\^o}}1 {ö}{{\"o}}1
+    {ç}{{\c{c}}}1
+    {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1 {Ç}{{\c{C}}}1
+    {’}{{'}}1 {‘}{{'}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+    {—}{{-}}1 {–}{{-}}1 {·}{{$\cdot$}}1 {…}{{...}}1
+}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=primaryblue, urlcolor=primaryblue}
+
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\Large\bfseries\color{primaryblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accentred}}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{20pt}{12pt}
+
+\begin{document}
+
+% ---------- PAGE DE GARDE ----------
+\begin{titlepage}
+    \newgeometry{margin=1.8cm}
+    \centering
+    % ---------- BANDE LINGUISTIQUE (FR / EN) ----------
+    \begin{minipage}[t]{0.4\textwidth}
+        \raggedright\footnotesize
+        \textbf{REPUBLIQUE DU CAMEROUN}\\
+        \textit{Paix -- Travail -- Patrie}\\
+        \rule{4.5cm}{0.4pt}\\[2pt]
+        UNIVERSITÉ D'EBOLOWA\\
+        \rule{4.5cm}{0.4pt}\\[2pt]
+        ECOLE SUPERIEURE DE TRANSPORT,\\
+        DE LOGISTIQUE ET DE COMMERCE\\
+        \rule{4.5cm}{0.4pt}\\[2pt]
+        \textbf{DÉPARTEMENT DE GÉNIE INFORMATIQUE}
+    \end{minipage}
+    \hfill
+    % Place ton fichier logo_estlc.png (logo université + logo estlc) dans le même dossier que ce .tex
+    \begin{minipage}[t]{0.15\textwidth}
+        \centering
+        \vspace{4pt}
+        \IfFileExists{logo_estlc.png}{\includegraphics[width=1.6cm]{logo_estlc.png}}{\vspace{1.6cm}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.4\textwidth}
+        \raggedleft\footnotesize
+        \textbf{REPUBLIC OF CAMEROON}\\
+        \textit{Peace -- Work -- Fatherland}\\
+        \rule{4.5cm}{0.4pt}\\[2pt]
+        THE UNIVERSITY OF EBOLOWA\\
+        \rule{4.5cm}{0.4pt}\\[2pt]
+        HIGHER INSTITUTE OF TRANSPORT,\\
+        LOGISTICS AND COMMERCE\\
+        \rule{4.5cm}{0.4pt}\\[2pt]
+        \textbf{DEPARTMENT OF COMPUTER SCIENCE}
+    \end{minipage}
+
+    \vspace{1cm}
+    \noindent\rule{\textwidth}{0.8pt}
+
+    \vspace{0.6cm}
+    {\Huge\bfseries RAPPORT DE PROJET\par}
+    \vspace{0.2cm}
+    {\Large\bfseries CYCLE 2 -- PROJET 1 : FAIRE DÉCIDER LE SERVEUR AVEC DATALOG\par}
+    \vspace{0.25cm}
+    {Rôles, règles d'accès et destinataires d'une messagerie TCP\par}
+
+    \vspace{1cm}
+    \noindent\rule{\textwidth}{0.8pt}
+
+    \vspace{0.4cm}
+    Filière :\\
+    {\bfseries GÉNIE INFORMATIQUE DES SYSTÈMES LOGISTIQUES INTELLIGENTS\par}
+
+    \vspace{0.4cm}
+    Rédigé par :\\
+    \vspace{0.1cm}
+    {\Large\bfseries\color{red!60!black} PETNGA NYA KENN BRAYAN\par}
+    \vspace{0.15cm}
+    {\bfseries Matricule : \color{red!60!black}23TLC014L\par}
+
+    \vspace{1cm}
+    Sous la supervision de :\\
+    \vspace{0.05cm}
+    {\bfseries Pr. David Bromberg\par}
+
+    \vspace{0.4cm}
+    \noindent\rule{\textwidth}{0.8pt}
+
+    \vspace{0.3cm}
+    Année académique \textbf{2025 -- 2026}
+    \restoregeometry
+\end{titlepage}
+
+% ---------- SOMMAIRE ----------
+\tableofcontents
+\newpage
+
+% ---------- INTRODUCTION ----------
+\section*{Introduction générale}
+\addcontentsline{toc}{section}{Introduction générale}
+
+L'objectif général de ce TP (Cycle 2 -- Projet 1) est de concevoir et de faire évoluer un serveur de messagerie TCP dont toutes les décisions d'accès et de routage ne sont plus codées en dur par une succession de conditions \texttt{if} en JavaScript, mais déléguées à une politique déclarative écrite en \textbf{Datalog} et évaluée par le moteur \textbf{Maelys Datalog} (\texttt{@maelys-dev/datalog} v0.27.1 en WebAssembly sous Node.js). L'idée centrale est double : garantir un \textbf{refus par défaut} lorsqu'aucune règle \texttt{allow} n'est satisfaite, et séparer clairement le droit de publier d'un message du calcul des destinataires qui doivent effectivement le recevoir.
+
+Nous sommes partis d'un projet client-serveur TCP minimal fourni dans l'archive \texttt{droits-datalog}. Dans cette version de départ, le serveur gérait un unique groupe fixe nommé \texttt{atelier} avec une poignée de membres (\texttt{alice} et \texttt{bob}), un petit dialogue TCP JSON délimité par \texttt{\textbackslash n} (\texttt{client-hello}, \texttt{server-hello} et \texttt{gbroadcast}) et deux règles Datalog élémentaires dans \texttt{chat.dl}.
+
+À partir de cette base, le TP nous demandait de réaliser six étapes progressives :
+\begin{enumerate}
+    \item Passer d'un groupe unique à plusieurs groupes indépendants et décrire leurs faits au moteur ;
+    \item Écrire les règles Datalog pour l'ensemble des commandes de gestion de groupe et de modération, puis les tester ;
+    \item Brancher ces règles sur le serveur TCP avec une validation stricte des requêtes et un point unique de décision ;
+    \item Introduire une hiérarchie de rôles (\texttt{owner}, \texttt{admin}, \texttt{member}) et la mise en sourdine ;
+    \item Ajouter les réglages par groupe, la capacité maximale d'un groupe et les blocages personnels confidentiels ;
+    \item Expliquer certains refus sans fuite d'information, permettre la vérification à blanc (\texttt{can}) et exposer l'empreinte de la politique chargée.
+\end{enumerate}
+
+Dans la suite de ce rapport, nous présentons pour chaque étape ce qui était attendu, la démarche simple que nous avons suivie fichier par fichier, et les extraits de code correspondants issus de notre implémentation finale.
+
+% ---------- ÉTAPE 1 ----------
+\section{Étape 1 : Décrire ce que le serveur sait (passage à plusieurs groupes)}
+
+\subsection{Ce que l'étape devait faire}
+Dans la version initiale, le serveur fixait une constante \texttt{GROUP = 'atelier'} et ne gérait qu'un seul ensemble de membres. Cette première étape consistait à remplacer ce groupe unique par une structure capable de stocker plusieurs groupes indépendants (chacun avec son propriétaire, ses membres, ses invitations, ses bannissements, ses messages et ses événements), et à écrire la fonction \texttt{factsFor} chargée de transformer l'état du groupe demandé en faits compréhensibles par le moteur Datalog. Il fallait aussi déclarer les nouveaux prédicats correspondants dans le vocabulaire Datalog.
+
+\subsection{Ce que nous avons fait}
+Nous avons d'abord modifié le fichier \texttt{src/server/server.js} : nous avons remplacé le groupe fixe par une \texttt{Map} nommée \texttt{groups}, initialisée au démarrage avec le groupe \texttt{atelier} et prête à accueillir d'autres groupes créés dynamiquement.
+
+\begin{lstlisting}[language=JavaScript, caption={Initialisation de la Map des groupes dans src/server/server.js}]
+const groups = new Map();
+
+groups.set('atelier', {
+  owner: 'alice',
+  members: new Set(['alice', 'bob', 'carol']),
+  roles: new Map([
+    ['alice', 'owner'],
+    ['bob', 'member'],
+    ['carol', 'member'],
+  ]),
+  invited: new Set(),
+  banned: new Set(),
+  muted: new Set(['bob']),
+  settings: {
+    join: 'invite',
+    send: 'all',
+    invite: 'all',
+  },
+  messages: [],
+  events: [],
+});
+\end{lstlisting}
+
+Toujours dans \texttt{src/server/server.js}, nous avons ensuite écrit la fonction \texttt{factsFor(groupName, groups)}. Elle recherche le groupe demandé dans la \texttt{Map}. Si le groupe n'existe pas encore, elle renvoie simplement un tableau vide \texttt{[]} afin que la politique puisse autoriser sa création. Sinon, elle génère tous les faits du groupe (son existence, ses membres, ses rôles, ses invités, ses bannis, ses membres en sourdine et ses réglages).
+
+\begin{lstlisting}[language=JavaScript, caption={Production des faits EDB d'un groupe via factsFor dans src/server/server.js}]
+function factsFor(groupName, groups) {
+  const group = groups.get(groupName);
+  if (!group) {
+    return [];
+  }
+
+  const facts = [
+    { predicate: 'group', terms: [groupName] },
+  ];
+
+  for (const user of group.members) {
+    facts.push({ predicate: 'member', terms: [groupName, user] });
+    const role = group.roles.get(user);
+    if (role) {
+      facts.push({ predicate: 'role', terms: [groupName, user, role] });
+    }
+  }
+
+  for (const user of group.invited) {
+    facts.push({ predicate: 'invited', terms: [groupName, user] });
+  }
+  for (const user of group.banned) {
+    facts.push({ predicate: 'banned', terms: [groupName, user] });
+  }
+  for (const user of group.muted) {
+    facts.push({ predicate: 'muted', terms: [groupName, user] });
+  }
+  for (const [key, value] of Object.entries(group.settings)) {
+    facts.push({ predicate: 'setting', terms: [groupName, key, value] });
+  }
+
+  return facts;
+}
+\end{lstlisting}
+
+Enfin, pour que le moteur Datalog accepte ces premiers faits d'entrée (EDB), nous avons complété la liste \texttt{predicates} dans \texttt{src/common/policy/domain.js}. En plus de \texttt{member/2} déjà présent dans le fichier de départ, nous avons ajouté \texttt{group/1}, \texttt{role/3}, \texttt{invited/2} et \texttt{banned/2} :
+
+\begin{lstlisting}[language=JavaScript, caption={Ajout des prédicats EDB de groupe dans src/common/policy/domain.js}]
+    // Les faits que votre serveur fournit. Ajoutez les vôtres.
+    ['member', 2, 'edb'],    // member(groupe, utilisateur)
+    ['group', 1, 'edb'],     // group(nom_groupe)
+    ['role', 3, 'edb'],      // role(groupe, utilisateur, rôle)
+    ['invited', 2, 'edb'],   // invited(groupe, utilisateur)
+    ['banned', 2, 'edb'],    // banned(groupe, utilisateur)
+\end{lstlisting}
+
+% ---------- ÉTAPE 2 ----------
+\section{Étape 2 : Écrire les règles Datalog, commande par commande}
+
+\subsection{Ce que l'étape devait faire}
+Cette étape consistait à traduire en règles Datalog toutes les commandes de base de la messagerie : création de groupe (\texttt{cgroupe}), entrée (\texttt{join}), sortie (\texttt{leave}), consultations (\texttt{members}, \texttt{msgs}, \texttt{states}), diffusion (\texttt{gbroadcast} et \texttt{deliver}), invitation (\texttt{invite}) et modération (\texttt{kick}, \texttt{ban}, \texttt{unban}). Chaque règle devait être testée unitairement avec Mocha directement via \texttt{policy.decide(request, facts)} sans démarrer le serveur TCP.
+
+\subsection{Ce que nous avons fait}
+Nous avons d'abord rédigé les règles dans \texttt{src/common/policy/chat.dl}. Pour la création, l'entrée et la sortie, nous avons utilisé la négation stratifiée \texttt{not(...)} après avoir lié le groupe et l'utilisateur par \texttt{request} et \texttt{group} : un groupe ne peut être créé que s'il n'existe pas encore, un utilisateur ne peut rejoindre un groupe que s'il n'est ni déjà membre ni banni (avec une invitation si le mode est \texttt{invite}, ou librement en mode \texttt{open}), et le propriétaire n'a pas le droit de quitter le groupe pour que celui-ci garde toujours un responsable.
+
+\begin{lstlisting}[language=Datalog, caption={Règles de création, d'entrée et de sortie dans src/common/policy/chat.dl}]
+% Créer un groupe : autorisé si le nom du groupe G n'existe pas déjà.
+allow(U, "cgroupe", G, "-") :- request(U, "cgroupe", G, "-"), not(group(G)).
+
+% Rejoindre un groupe : groupe existant, demandeur ni membre ni banni, et place libre.
+allow(U, "join", G, "-") :-
+    request(U, "join", G, "-"),
+    group(G),
+    setting(G, "join", "invite"),
+    invited(G, U),
+    not(member(G, U)),
+    not(banned(G, U)),
+    has_room(G).
+
+allow(U, "join", G, "-") :-
+    request(U, "join", G, "-"),
+    group(G),
+    setting(G, "join", "open"),
+    not(member(G, U)),
+    not(banned(G, U)),
+    has_room(G).
+
+% Quitter un groupe : il faut être membre et ne pas être owner.
+allow(U, "leave", G, "-") :-
+    request(U, "leave", G, "-"),
+    member(G, U),
+    not(role(G, U, "owner")).
+\end{lstlisting}
+
+Ensuite, toujours dans \texttt{src/common/policy/chat.dl}, nous avons exprimé les règles de consultation (\texttt{members}, \texttt{msgs}, \texttt{states}) qui demandent simplement d'être membre, ainsi que la règle d'invitation (\texttt{invite}) qui impose que la cible ne soit ni membre, ni bannie, ni déjà invitée. Nous avons également conservé le principe de séparation entre le droit de publier (\texttt{allow}) et la liste des destinataires (\texttt{deliver}) :
+
+\begin{lstlisting}[language=Datalog, caption={Règles de consultation, d'invitation et de remise dans src/common/policy/chat.dl}]
+% Consulter : il faut être membre.
+allow(U, "members", G, "-") :- request(U, "members", G, "-"), member(G, U).
+allow(U, "msgs", G, "-") :- request(U, "msgs", G, "-"), member(G, U).
+allow(U, "states", G, "-") :- request(U, "states", G, "-"), member(G, U).
+
+% Un message de groupe est livré aux autres membres non bloqueurs.
+deliver(D) :-
+    request(U, "gbroadcast", G, "-"),
+    member(G, D),
+    U != D,
+    not(blocked(D, U)).
+
+% Inviter : la cible n'est ni membre, ni bannie, ni déjà invitée.
+allow(U, "invite", G, D) :-
+    request(U, "invite", G, D),
+    setting(G, "invite", "all"),
+    member(G, U),
+    not(member(G, D)),
+    not(banned(G, D)),
+    not(invited(G, D)).
+\end{lstlisting}
+
+Parallèlement, afin que le moteur Datalog reconnaisse les nouvelles constantes écrites entre guillemets dans \texttt{chat.dl}, nous avons complété le tableau \texttt{atoms} dans \texttt{src/common/policy/domain.js} (qui ne contenait au départ que \texttt{'-'} et \texttt{'gbroadcast'}).
+
+\begin{lstlisting}[language=JavaScript, caption={Ajout des atomes des commandes de base dans src/common/policy/domain.js}]
+  atoms: [
+    '-', 'gbroadcast', 'cgroupe', 'join', 'leave',
+    'owner', 'member', 'members', 'msgs', 'states',
+    'invite', 'kick', 'ban', 'unban',
+  ],
+\end{lstlisting}
+
+Enfin, pour vérifier chaque règle sans lancer de serveur réseau, nous avons écrit des tests unitaires dans \texttt{test/unit/}. Chaque test charge \texttt{chat.dl}, fournit une liste de faits construits à la main et vérifie \texttt{verdict.allowed} (ainsi que \texttt{verdict.recipients} ou \texttt{verdict.obstacles}), comme dans \texttt{test/unit/policy.test.js}.
+
+\begin{lstlisting}[language=JavaScript, caption={Exemple de test unitaire de la politique dans test/unit/policy.test.js}]
+it('permet à un membre d’écrire et livre aux autres membres', function () {
+  const verdict = policy.decide(
+    { user: 'alice', action: 'gbroadcast', group: 'atelier' },
+    [fact('setting', 'atelier', 'send', 'all'),
+     fact('member', 'atelier', 'alice'), fact('member', 'atelier', 'bob'),
+     fact('role', 'atelier', 'alice', 'owner'), fact('role', 'atelier', 'bob', 'member')],
+  );
+  assert.equal(verdict.allowed, true);
+  assert.deepEqual(verdict.recipients, ['bob']);
+});
+\end{lstlisting}
+
+% ---------- ÉTAPE 3 ----------
+\section{Étape 3 : Brancher les règles sur le serveur TCP}
+
+\subsection{Ce que l'étape devait faire}
+Il fallait relier le serveur TCP à la politique Datalog de manière propre et sûre : identifier le client à l'ouverture de la connexion (\texttt{client-hello} / \texttt{server-hello}), vérifier que chaque commande JSON reçue est bien formée et cohérente avec l'identité de la socket (\texttt{invalid-json} ou \texttt{invalid-request} avant d'appeler le moteur), puis appeler \texttt{policy.decide} à un seul endroit dans \texttt{dispatch} et n'appliquer les modifications d'état que lorsque \texttt{verdict.allowed} vaut \texttt{true}.
+
+\subsection{Ce que nous avons fait}
+La boucle de réception TCP (\texttt{lines.on('line', ...)}), la lecture JSON et l'accueil \texttt{client-hello} / \texttt{server-hello} étaient déjà en place dans le fichier de départ \texttt{src/server/server.js}. À l'étape 3, nos modifications ont donc porté uniquement sur la fonction \texttt{dispatch(user, input, policy)} qui traite chaque commande après l'accueil.
+
+Nous avons d'abord remplacé la validation rigide du départ (qui n'acceptait que \texttt{gbroadcast} sur \texttt{atelier}) par un dictionnaire \texttt{CHAMPS} listant les champs obligatoires de chaque commande. Avant même d'interroger Datalog, le serveur vérifie que \texttt{input.sender} correspond au \texttt{user} de la socket, que l'action est connue, et que tous les champs requis sont des chaînes non vides. Si l'une de ces vérifications échoue, \texttt{dispatch} retourne immédiatement \texttt{\{ status: 'invalid-request' \}}.
+
+\begin{lstlisting}[language=JavaScript, caption={Validation syntaxique et vérification d'identité dans src/server/server.js}]
+const CHAMPS = {
+  gbroadcast: ['sender', 'group', 'msg'],
+  cgroupe: ['sender', 'group'],
+  join: ['sender', 'group'],
+  leave: ['sender', 'group'],
+  members: ['sender', 'group'],
+  msgs: ['sender', 'group'],
+  states: ['sender', 'group'],
+  invite: ['sender', 'group', 'dest'],
+  kick: ['sender', 'group', 'dest', 'reason'],
+  ban: ['sender', 'group', 'dest', 'reason'],
+  unban: ['sender', 'group', 'dest'],
+  promote: ['sender', 'group', 'dest'],
+  demote: ['sender', 'group', 'dest'],
+  mute: ['sender', 'group', 'dest'],
+  unmute: ['sender', 'group', 'dest'],
+  set: ['sender', 'group', 'key', 'value'],
+  can: ['sender', 'group', 'what'],
+  block: ['sender', 'dest'],
+  unblock: ['sender', 'dest'],
+};
+\end{lstlisting}
+
+\begin{lstlisting}[language=JavaScript, caption={Contrôle de sender et des champs obligatoires avant Datalog dans src/server/server.js}]
+if (!input || input.sender !== user) {
+  return { status: 'invalid-request' };
+}
+const champs = CHAMPS[input.action];
+if (!champs) {
+  return { status: 'invalid-request' };
+}
+let champsAVerifier = champs;
+if (input.action === 'can') {
+  champsAVerifier = CHAMPS[input.what];
+}
+for (const nom of champsAVerifier) {
+  if (typeof input[nom] !== 'string' || !input[nom].trim()) {
+    return { status: 'invalid-request' };
+  }
+}
+\end{lstlisting}
+
+Après cette validation, nous avons centralisé l'appel à \texttt{policy.decide(request, facts)} en un point unique. Si \texttt{verdict.allowed} vaut \texttt{false}, le serveur interrompt immédiatement le traitement et renvoie un refus sans rien modifier en mémoire.
+
+\begin{lstlisting}[language=JavaScript, caption={Point unique de décision Datalog et refus par défaut dans src/server/server.js}]
+const request = {
+  user: user,
+  action: input.action === 'can' ? input.what : input.action,
+  group: input.group ?? '-',
+  dest: input.dest ?? '-'
+};
+const facts = factsFor(input.group, groups);
+// ... ajout éventuel des blocages et filtrage de visibleFacts ...
+const verdict = policy.decide(request, facts);
+
+if (!verdict.allowed) {
+  return {
+    status: 'denied',
+    code: 'not-allowed',
+    policy: policy.fingerprint,
+    reasons: reasonsFor(request, verdict.obstacles, visibleFacts)
+  };
+}
+\end{lstlisting}
+
+Enfin, lorsque le moteur donne son accord, le serveur exécute l'action demandée : \texttt{cgroupe} crée une nouvelle entrée dans \texttt{groups}, \texttt{join} ajoute le membre et consomme son invitation, \texttt{kick} et \texttt{ban} suppriment le membre ainsi que son rôle et sa sourdine, et chaque modification importante enregistre un événement dans \texttt{g.events}.
+
+\begin{lstlisting}[language=JavaScript, caption={Exécution des commandes après accord (join et kick) dans src/server/server.js}]
+if (input.action === 'join') {
+  g.members.add(user);
+  g.roles.set(user, 'member');
+  g.invited.delete(user);
+  g.events.push({ type: 'joined', user: user, policy: policy.fingerprint });
+  return { status: 'ok' };
+}
+
+if (input.action === 'kick') {
+  g.members.delete(input.dest);
+  g.roles.delete(input.dest);
+  g.muted.delete(input.dest);
+  g.events.push({
+    type: 'kicked',
+    user: input.dest,
+    reason: input.reason,
+    policy: policy.fingerprint
+  });
+  return { status: 'ok' };
+}
+\end{lstlisting}
+
+% ---------- ÉTAPE 4 ----------
+\section{Étape 4 : Rôles, rangs et mise en sourdine}
+
+\subsection{Ce que l'étape devait faire}
+Cette étape visait à introduire trois rôles par groupe (\texttt{owner}, \texttt{admin}, \texttt{member}) et à gérer leur hiérarchie directement dans la politique. Il fallait ajouter les commandes \texttt{promote}, \texttt{demote}, \texttt{mute} et \texttt{unmute}, adapter \texttt{kick}, \texttt{ban} et \texttt{unban} selon les rangs, empêcher un simple membre en sourdine de publier tout en laissant ce droit aux administrateurs et au propriétaire, et enrichir la réponse de \texttt{members} avec le rôle de chaque membre.
+
+\subsection{Ce que nous avons fait}
+Nous avons d'abord complété le vocabulaire dans \texttt{src/common/policy/domain.js} en ajoutant le fait d'entrée \texttt{muted/2} (\texttt{edb}), le fait de politique \texttt{rank/2} (\texttt{policy-fact}), trois relations déduites (\texttt{idb}) : \texttt{higher\_role/2}, \texttt{above/3} et \texttt{group\_admin/2}, ainsi que les nouveaux atomes associés aux rôles et à la modération (\texttt{'admin'}, \texttt{'promote'}, \texttt{'demote'}, \texttt{'mute'}, \texttt{'unmute'}).
+
+\begin{lstlisting}[language=JavaScript, caption={Ajout de muted, des prédicats de rang et des atomes associés dans src/common/policy/domain.js}]
+    // Dans predicates :
+    ['muted', 2, 'edb'],           // muted(groupe, utilisateur)
+    ['rank', 2, 'policy-fact'],    // rank(role, rank)
+    ['higher_role', 2, 'idb'],     // higher_role(role1, role2)
+    ['above', 3, 'idb'],           // above(groupe, utilisateur1, utilisateur2)
+    ['group_admin', 2, 'idb'],     // group_admin(groupe, utilisateur)
+
+    // Atomes ajoutés dans atoms :
+    'admin', 'promote', 'demote', 'mute', 'unmute'
+\end{lstlisting}
+
+Ensuite, dans \texttt{src/common/policy/chat.dl}, nous avons attribué une valeur numérique à chaque rôle et écrit les règles intermédiaires \texttt{higher\_role}, \texttt{above} et \texttt{group\_admin}. Grâce à elles, les règles de \texttt{kick} et \texttt{mute} vérifient simplement que le demandeur a un rang strictement supérieur à celui de la cible, tandis que \texttt{unmute} et \texttt{unban} s'appuient sur \texttt{group\_admin}. De son côté, la règle de \texttt{gbroadcast} propose plusieurs chemins vers \texttt{allow} pour qu'un administrateur ou un propriétaire puisse toujours écrire.
+
+\begin{lstlisting}[language=Datalog, caption={Hiérarchie des rôles et droits d'envoi/modération dans src/common/policy/chat.dl}]
+% Rang des rôles.
+rank("owner", 3).
+rank("admin", 2).
+rank("member", 1).
+
+higher_role(R1, R2) :- rank(R1, N1), rank(R2, N2), N1 > N2.
+above(G, U1, U2) :- role(G, U1, R1), role(G, U2, R2), higher_role(R1, R2).
+group_admin(G, U) :- role(G, U, "owner").
+group_admin(G, U) :- role(G, U, "admin").
+
+% Tous les membres non muets peuvent écrire si send = all.
+allow(U, "gbroadcast", G, "-") :-
+    request(U, "gbroadcast", G, "-"),
+    setting(G, "send", "all"),
+    role(G, U, "member"),
+    not(muted(G, U)).
+
+% Les admins et owners peuvent aussi écrire si send = all (ou admins).
+allow(U, "gbroadcast", G, "-") :-
+    request(U, "gbroadcast", G, "-"),
+    setting(G, "send", "all"),
+    group_admin(G, U).
+
+allow(U, "gbroadcast", G, "-") :-
+    request(U, "gbroadcast", G, "-"),
+    setting(G, "send", "admins"),
+    group_admin(G, U).
+\end{lstlisting}
+
+Toujours dans \texttt{src/common/policy/chat.dl}, nous avons défini les règles de promotion, rétrogradation, mise en sourdine, exclusion et bannissement :
+
+\begin{lstlisting}[language=Datalog, caption={Règles promote, demote, mute, unmute, kick, ban et unban dans src/common/policy/chat.dl}]
+allow(U, "promote", G, D) :-
+    request(U, "promote", G, D), role(G, U, "owner"), role(G, D, "member"), U != D.
+allow(U, "demote", G, D) :-
+    request(U, "demote", G, D), role(G, U, "owner"), role(G, D, "admin"), U != D.
+
+allow(U, "mute", G, D) :-
+    request(U, "mute", G, D), member(G, U), member(G, D), above(G, U, D), not(muted(G, D)).
+allow(U, "unmute", G, D) :-
+    request(U, "unmute", G, D), group_admin(G, U), member(G, D), muted(G, D).
+
+allow(U, "kick", G, D) :-
+    request(U, "kick", G, D), member(G, U), member(G, D), above(G, U, D).
+allow(U, "ban", G, D) :-
+    request(U, "ban", G, D), role(G, U, "owner"), role(G, D, "member"), U != D, not(banned(G, D)).
+allow(U, "unban", G, D) :-
+    request(U, "unban", G, D), group_admin(G, U), banned(G, D).
+\end{lstlisting}
+
+Enfin, côté serveur dans \texttt{src/server/server.js}, nous avons implémenté la mise à jour de \texttt{g.roles} et \texttt{g.muted} pour \texttt{promote}, \texttt{demote}, \texttt{mute} et \texttt{unmute} (avec l'ajout des événements correspondants), et modifié \texttt{members} pour retourner à la fois le nom et le rôle de chaque membre.
+
+\begin{lstlisting}[language=JavaScript, caption={Gestion des rôles, de la sourdine et réponse enrichie de members dans src/server/server.js}]
+if (input.action === 'promote') {
+  g.roles.set(input.dest, 'admin');
+  g.events.push({ type: 'promoted', user: input.dest, policy: policy.fingerprint });
+  return { status: 'ok' };
+}
+if (input.action === 'mute') {
+  g.muted.add(input.dest);
+  g.events.push({ type: 'muted', user: input.dest, policy: policy.fingerprint });
+  return { status: 'ok' };
+}
+if (input.action === 'members') {
+  return {
+    status: 'ok',
+    members: [...g.members].map(user => ({
+      name: user,
+      role: g.roles.get(user)
+    }))
+  };
+}
+\end{lstlisting}
+
+% ---------- ÉTAPE 5 ----------
+\section{Étape 5 : Réglages, capacité du groupe et blocages personnels}
+
+\subsection{Ce que l'étape devait faire}
+Cette étape comportait trois volets :
+\begin{enumerate}
+    \item Permettre aux administrateurs et au propriétaire de modifier les réglages d'un groupe via la commande \texttt{set} (\texttt{join}: \texttt{open} ou \texttt{invite} ; \texttt{send}: \texttt{all} ou \texttt{admins} ; \texttt{invite}: \texttt{all} ou \texttt{admins}) ;
+    \item Limiter la capacité maximale d'un groupe à 3 membres grâce au comptage stratifié \texttt{count} en Datalog ;
+    \item Introduire les commandes personnelles \texttt{block} et \texttt{unblock} hors groupe, en veillant à ce que le blocage filtre uniquement les destinataires (\texttt{deliver}) de façon unidirectionnelle et reste totalement confidentiel (sans compteur \texttt{count} dans la réponse de \texttt{gbroadcast} et sans trace dans \texttt{states}).
+\end{enumerate}
+
+\subsection{Ce que nous avons fait pour les réglages et la capacité}
+Pour gérer les réglages et la capacité maximale, nous avons d'abord ajouté les prédicats et les atomes nécessaires dans \texttt{src/common/policy/domain.js} : \texttt{setting/3} (\texttt{edb}) et les atomes \texttt{'set'}, \texttt{'send'}, \texttt{'all'}, \texttt{'admins'}, \texttt{'open'} pour les réglages, puis \texttt{size/2} (\texttt{idb}), \texttt{capacity/1} (\texttt{policy-fact}) et \texttt{has\_room/1} (\texttt{idb}) pour la capacité.
+
+\begin{lstlisting}[language=JavaScript, caption={Ajout des prédicats et atomes de réglages et capacité dans src/common/policy/domain.js}]
+    // Dans predicates :
+    ['setting', 3, 'edb'],        // setting(groupe, réglage, valeur)
+    ['size', 2, 'idb'],           // size(groupe, nombre)
+    ['capacity', 1, 'policy-fact'],// capacity(nombre)
+    ['has_room', 1, 'idb'],       // has_room(groupe)
+
+    // Atomes ajoutés dans atoms :
+    'set', 'send', 'all', 'admins', 'open'
+\end{lstlisting}
+
+Ensuite, dans \texttt{src/common/policy/chat.dl}, nous avons écrit la règle de \texttt{set} réservée à \texttt{group\_admin}, fixé la capacité à 3 membres et calculé \texttt{size(G, N)} avec \texttt{count} après avoir lié le groupe \texttt{group(G)}, puis vérifié \texttt{N < C} dans \texttt{has\_room(G)}.
+
+\begin{lstlisting}[language=Datalog, caption={Règles set et capacité maximale dans src/common/policy/chat.dl}]
+% Modifier les réglages : seul un owner ou admin peut le faire.
+allow(U, "set", G, "-") :-
+    request(U, "set", G, "-"),
+    group_admin(G, U).
+
+% Capacité maximale d'un groupe.
+capacity(3).
+
+% Nombre de membres d'un groupe.
+size(G, N) :-
+    group(G),
+    count(U, member(G, U), N).
+
+% Il reste de la place : taille < capacité.
+has_room(G) :-
+    size(G, N),
+    capacity(C),
+    N < C.
+\end{lstlisting}
+
+En parallèle, côté serveur dans \texttt{src/server/server.js}, nous avons validé les couples \texttt{(key, value)} autorisés pour \texttt{set} avant même d'appeler Datalog, puis appliqué le nouveau réglage dans \texttt{g.settings} lorsqu'il est autorisé.
+
+\begin{lstlisting}[language=JavaScript, caption={Validation des couples clé/valeur et application de set dans src/server/server.js}]
+if (input.action === 'set') {
+  const valeursAutorisees = {
+    join: ['open', 'invite'],
+    send: ['all', 'admins'],
+    invite: ['all', 'admins'],
+  };
+  if (!valeursAutorisees[input.key]?.includes(input.value)) {
+    return { status: 'invalid-request' };
+  }
+}
+// ... après accord Datalog ...
+if (input.action === 'set') {
+  g.settings[input.key] = input.value;
+  g.events.push({
+    type: 'setting',
+    by: user,
+    key: input.key,
+    value: input.value,
+    policy: policy.fingerprint
+  });
+  return { status: 'ok' };
+}
+\end{lstlisting}
+
+\subsection{Ce que nous avons fait pour les blocages personnels}
+Pour les blocages individuels, nous avons d'abord déclaré dans \texttt{src/common/policy/domain.js} le prédicat \texttt{blocked/2} (\texttt{edb}) et les deux atomes \texttt{'block'} et \texttt{'unblock'}.
+
+\begin{lstlisting}[language=JavaScript, caption={Ajout de blocked et des atomes block/unblock dans src/common/policy/domain.js}]
+    // Dans predicates :
+    ['blocked', 2, 'edb'], // blocked(bloqueur, bloqué)
+
+    // Atomes ajoutés dans atoms :
+    'block', 'unblock'
+\end{lstlisting}
+
+Ensuite, dans \texttt{src/common/policy/chat.dl}, nous avons écrit les deux règles \texttt{block} et \texttt{unblock} avec \texttt{group = "-"} et \texttt{U != D} afin qu'un utilisateur ne puisse pas se bloquer lui-même, tout en autorisant la répétition de la commande, et nous avons ajouté la condition \texttt{not(blocked(D, U))} dans la règle \texttt{deliver(D)}.
+
+\begin{lstlisting}[language=Datalog, caption={Règles de blocage, déblocage et filtrage dans deliver (src/common/policy/chat.dl)}]
+% Un message de groupe est livré aux autres membres non bloqueurs.
+deliver(D) :-
+    request(U, "gbroadcast", G, "-"),
+    member(G, D),
+    U != D,
+    not(blocked(D, U)).
+
+% Bloquer / débloquer : seulement un autre compte.
+allow(U, "block", "-", D) :-
+    request(U, "block", "-", D),
+    U != D.
+
+allow(U, "unblock", "-", D) :-
+    request(U, "unblock", "-", D),
+    U != D.
+\end{lstlisting}
+
+Enfin, dans \texttt{src/server/server.js}, nous avons stocké ces préférences privées dans un ensemble global \texttt{blocks} (en dehors des groupes et donc hors de \texttt{states}) et vérifié que \texttt{dest} désigne bien un participant connu. Lors d'un \texttt{gbroadcast}, seuls les blocages visant l'expéditeur courant sont transmis dans \texttt{facts} pour que \texttt{deliver(D)} filtre les destinataires qui l'ont bloqué. De plus, la réponse à \texttt{gbroadcast} a été réduite à \texttt{\{ status: 'delivered' \}} sans aucun compteur, pour préserver la confidentialité du blocage.
+
+\begin{lstlisting}[language=JavaScript, caption={Gestion confidentielle des blocages et envoi sans compteur dans src/server/server.js}]
+// Blocages personnels : "bob>alice" veut dire "bob a bloqué alice"
+const blocks = new Set();
+
+// Validation de la cible pour block / unblock dans dispatch :
+if (input.action === 'block' || input.action === 'unblock') {
+  if (!PARTICIPANTS.includes(input.dest)) {
+    return { status: 'invalid-request' };
+  }
+}
+
+// Dans dispatch, avant policy.decide :
+if (request.action === 'gbroadcast') {
+  for (const b of blocks) {
+    const [par, cible] = b.split('>');
+    if (cible === user) {
+      facts.push({ predicate: 'blocked', terms: [par, cible] });
+    }
+  }
+}
+
+// Exécution de block / unblock et gbroadcast :
+if (input.action === 'block') {
+  blocks.add(`${user}>${input.dest}`);
+  return { status: 'ok' };
+}
+if (input.action === 'unblock') {
+  blocks.delete(`${user}>${input.dest}`);
+  return { status: 'ok' };
+}
+if (input.action === 'gbroadcast') {
+  g.messages.push({ sender: user, msg: input.msg });
+  received.push({
+    sender: user,
+    msg: input.msg,
+    recipients: verdict.recipients,
+    group: input.group
+  });
+  return { status: 'delivered' };
+}
+\end{lstlisting}
+
+% ---------- ÉTAPE 6 ----------
+\section{Étape 6 : Expliquer un refus, vérifier à blanc (\texttt{can}) et suivre la version de la politique}
+
+\subsection{Ce que l'étape devait faire}
+Cette dernière étape poursuivait trois buts :
+\begin{enumerate}
+    \item Traduire certains obstacles retournés par \texttt{explainFalse} en raisons compréhensibles par le client (\texttt{reasonsFor}), sans jamais exposer les traces brutes du moteur ni révéler d'informations privées ;
+    \item Ajouter la commande \texttt{can} permettant à un client de tester s'il a le droit d'exécuter une action sans déclencher d'effet de bord ;
+    \item Compiler la politique au démarrage avant d'ouvrir le port TCP (en arrêtant le serveur si le fichier \texttt{.dl} est invalide) et exposer l'empreinte \texttt{policy.fingerprint} dans \texttt{server-hello}, les refus, \texttt{states} et les journaux serveur.
+\end{enumerate}
+
+\subsection{Ce que nous avons fait}
+Nous avons d'abord implémenté le traducteur d'obstacles dans \texttt{src/common/policy/reasons.js}. La table \texttt{EXPLANATIONS} définit les cas expliqués (\texttt{muted} lors d'un \texttt{gbroadcast} refusé à cause de la propre sourdine de l'utilisateur, et \texttt{above} lors d'un \texttt{kick} refusé pour insuffisance de rang). Une \texttt{Map} indexée par \texttt{code} évite qu'un même motif apparaisse plusieurs fois.
+
+\begin{lstlisting}[language=JavaScript, caption={Traduction filtrée et dédupliquée des obstacles dans src/common/policy/reasons.js}]
+const EXPLANATIONS = {
+  muted: {
+    code: 'muted',
+    message: 'Vous êtes en sourdine dans ce groupe.',
+    visible: (request, obstacle, visibleFacts) =>
+      request.action === 'gbroadcast' &&
+      obstacle.kind === 'negative-contradicted' &&
+      visibleFacts.some(fact =>
+        fact.predicate === 'muted' &&
+        fact.terms[0] === request.group &&
+        fact.terms[1] === request.user
+      ),
+  },
+  above: {
+    code: 'rank-required',
+    message: 'Votre rang ne permet pas cette action sur cette cible.',
+    visible: (request, obstacle) =>
+      request.action === 'kick' &&
+      obstacle.kind === 'positive-no-match' &&
+      obstacle.terms[0] === request.group &&
+      obstacle.terms[1] === request.user &&
+      obstacle.terms[2] === request.dest,
+  },
+};
+
+function reasonsFor(request, obstacles = [], visibleFacts = []) {
+  const reasons = new Map();
+  for (const obstacle of obstacles) {
+    const explanation = EXPLANATIONS[obstacle.predicate];
+    if (!explanation) continue;
+    if (explanation.visible(request, obstacle, visibleFacts)) {
+      reasons.set(explanation.code, {
+        code: explanation.code,
+        message: explanation.message,
+      });
+    }
+  }
+  return [...reasons.values()];
+}
+\end{lstlisting}
+
+Ensuite, dans \texttt{src/server/server.js}, nous avons filtré les faits que le demandeur est autorisé à connaître (\texttt{visibleFacts}, limités ici à sa propre sourdine) avant d'appeler \texttt{reasonsFor}, et nous avons ajouté la gestion de la commande \texttt{can} qui interroge le même point de décision sans modifier l'état.
+
+\begin{lstlisting}[language=JavaScript, caption={Filtrage des faits visibles et traitement sans effet de bord de can dans src/server/server.js}]
+const visibleFacts = facts.filter(fact =>
+  fact.predicate === 'muted' &&
+  fact.terms[1] === user
+);
+
+const verdict = policy.decide(request, facts);
+
+console.log({
+  action: request.action,
+  user: request.user,
+  group: request.group,
+  decision: verdict.allowed ? 'allowed' : 'denied',
+  policy: policy.id,
+  fingerprint: policy.fingerprint,
+});
+
+if (input.action === 'can') {
+  return {
+    status: 'ok',
+    what: input.what,
+    allowed: verdict.allowed,
+    reasons: verdict.allowed
+      ? []
+      : reasonsFor(request, verdict.obstacles, visibleFacts)
+  };
+}
+\end{lstlisting}
+
+Enfin, le chargement de \texttt{chat.dl} avant \texttt{server.listen} et l'arrêt sur erreur via \texttt{main().catch(...)} étant déjà présents dans le serveur de départ, nous avons enrichi \texttt{src/server/server.js} pour afficher \texttt{policy.id} et \texttt{policy.fingerprint} au démarrage, puis les inclure dans la réponse \texttt{server-hello} et dans la consultation \texttt{states} (en plus des réponses \texttt{denied} et des événements de groupe).
+
+\begin{lstlisting}[language=JavaScript, caption={Propagation de l'identifiant et de l'empreinte de politique dans src/server/server.js}]
+// Au démarrage dans main(), après Policy.load(DOMAIN, source) :
+console.log('POLICY ID:', policy.id);
+console.log('POLICY FINGERPRINT:', policy.fingerprint);
+
+// Dans la réponse server-hello :
+reply({
+  sender: user,
+  action: 'server-hello',
+  msg: `Bienvenue ${user}`,
+  policy: {
+    id: policy.id,
+    fingerprint: policy.fingerprint,
+  },
+});
+
+// Dans la consultation states :
+if (input.action === 'states') {
+  return {
+    status: 'ok',
+    policy: {
+      id: policy.id,
+      fingerprint: policy.fingerprint,
+    },
+    events: g.events
+  };
+}
+\end{lstlisting}
+
+% ---------- VALIDATION ET TESTS ----------
+\section{Validation et résultats des tests}
+
+Pour vérifier l'ensemble des règles Datalog écrites au fil des étapes, nous avons exécuté la suite de tests unitaires via la commande \texttt{npm test} (\texttt{mocha 'test/unit/*.test.js'}) sous Node.js \texttt{v22.24.0}. Tous les \textbf{52 tests} répartis dans \textbf{16 fichiers} ont réussi en \textbf{641\,ms} (0 échec), avec la politique \texttt{chat.v1} dont l'empreinte vérifiée est :
+\begin{center}
+\texttt{\footnotesize 23cafa12e35368e8e988619d1a81a884cf3a2efb6529fe204c6c2b9098187e12}
+\end{center}
+
+À titre d'illustration, l'extrait ci-dessous issu de \texttt{test/unit/gbroadcast\_block.test.js} montre comment nous vérifions que le blocage d'Alice par Bob retire uniquement Bob des destinataires de \texttt{deliver} sans empêcher Alice de publier :
+
+\begin{lstlisting}[language=JavaScript, caption={Test de filtrage des destinataires lors d'un blocage dans test/unit/gbroadcast\_block.test.js}]
+it('livre seulement à carol quand bob a bloqué alice', function () {
+  const verdict = policy.decide(
+    { user: 'alice', action: 'gbroadcast', group: 'atelier' },
+    [fact('group', 'atelier'), fact('setting', 'atelier', 'send', 'all'),
+     fact('member', 'atelier', 'alice'), fact('member', 'atelier', 'bob'),
+     fact('member', 'atelier', 'carol'),
+     fact('role', 'atelier', 'alice', 'owner'), fact('role', 'atelier', 'bob', 'member'),
+     fact('role', 'atelier', 'carol', 'member'),
+     fact('blocked', 'bob', 'alice')],
+  );
+  assert.equal(verdict.allowed, true);
+  assert.deepEqual(verdict.recipients, ['carol']);
+});
+\end{lstlisting}
+
+Le tableau~\ref{tab:tests} récapitule les 16 fichiers de test exécutés et le nombre de cas validés pour chacun :
+
+\begin{table}[h!]
+\centering
+\caption{Récapitulatif des tests unitaires Mocha exécutés (\texttt{npm test})}
+\label{tab:tests}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Fichier (\texttt{test/unit/})} & \textbf{Comportement vérifié} & \textbf{Cas passants} \\
+\midrule
+\texttt{policy.test.js} & Règles initiales d'envoi et diagnostic d'obstacle & 2 / 2 \\
+\texttt{cgroup.test.js} & Création d'un groupe libre ou déjà existant & 2 / 2 \\
+\texttt{join.test.js} & Entrée sur invitation, membre existant, banni, groupe inconnu & 5 / 5 \\
+\texttt{leave.test.js} & Départ membre, protection du propriétaire, non-membre & 3 / 3 \\
+\texttt{members.test.js} & Consultation des membres (autorisée vs refusée) & 2 / 2 \\
+\texttt{msgs.test.js} & Consultation des messages (autorisée vs refusée) & 2 / 2 \\
+\texttt{states.test.js} & Consultation de l'historique (autorisée vs refusée) & 2 / 2 \\
+\texttt{gbroadcast.test.js} & Autorisation de diffusion (membre vs non-membre) & 2 / 2 \\
+\texttt{gbroadcast\_block.test.js} & Remise \texttt{deliver} avec blocages unidirectionnels & 5 / 5 \\
+\texttt{invite.test.js} & Invitation, doublon, cible membre/bannie, non-membre & 5 / 5 \\
+\texttt{kick.test.js} & Exclusion selon le rang et vérification d'appartenance & 3 / 3 \\
+\texttt{ban.test.js} & Bannissement par le propriétaire, doublon, refus non-owner & 3 / 3 \\
+\texttt{unban.test.js} & Levée de bannissement et contrôle des droits & 3 / 3 \\
+\texttt{block.test.js} & Blocage d'un autre compte, auto-blocage, idempotence & 3 / 3 \\
+\texttt{unblock.test.js} & Déblocage d'un autre compte, auto-déblocage, idempotence & 3 / 3 \\
+\texttt{capacity.test.js} & Capacité maximale à 3 membres (\texttt{invite} et \texttt{open}) & 7 / 7 \\
+\midrule
+\textbf{Total} & \textbf{16 suites unitaires} & \textbf{52 / 52} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------- CONCLUSION ----------
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+En partant du serveur TCP minimal fourni au début du TP, nous avons progressivement déplacé l'ensemble de la logique d'autorisation et de calcul des destinataires vers des règles Datalog déclaratives dans \texttt{chat.dl} et \texttt{domain.js}. Le serveur JavaScript (\texttt{server.js}) ne conserve aujourd'hui que la validation syntaxique des messages JSON, la gestion des données en mémoire et l'exécution des actions autorisées par \texttt{policy.decide}, tandis que \texttt{reasons.js} fournit des motifs de refus lisibles sans compromettre la confidentialité des blocages ou des données privées d'un groupe.
+
+Ce travail montre concrètement l'intérêt d'une architecture gouvernée par des règles : ajouter des hiérarchies de rôles, des réglages dynamiques ou une limite de capacité de groupe se fait de manière centralisée dans le fichier de politique, dont chaque version est identifiable par son empreinte cryptographique et vérifiable par les 52 tests unitaires validés.
+
+\end{document}

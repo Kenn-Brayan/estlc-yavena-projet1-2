@@ -1,0 +1,182 @@
+
+% Politique des droits de la messagerie.
+% Le serveur fournit les faits ; ces règles décident.
+
+% Tous les membres non muets peuvent écrire si send = all.
+allow(U, "gbroadcast", G, "-") :-
+    request(U, "gbroadcast", G, "-"),
+    setting(G, "send", "all"),
+    role(G, U, "member"),
+    not(muted(G, U)).
+
+    % Les admins et owners peuvent aussi écrire si send = all.
+allow(U, "gbroadcast", G, "-") :-
+    request(U, "gbroadcast", G, "-"),
+    setting(G, "send", "all"),
+    group_admin(G, U).
+
+% Les admins et owners peuvent écrire si send = admins.
+allow(U, "gbroadcast", G, "-") :-
+    request(U, "gbroadcast", G, "-"),
+    setting(G, "send", "admins"),
+    group_admin(G, U).
+
+% Un message de groupe est livré aux autres membres.
+deliver(D) :-
+    request(U, "gbroadcast", G, "-"),
+    member(G, D),
+    U != D,
+    not(blocked(D, U)).
+
+
+% Créer un groupe : autorisé si le nom du groupe G n'existe pas déjà.
+allow(U, "cgroupe", G, "-") :- request(U, "cgroupe", G, "-"), not(group(G)).
+
+% Rejoindre un groupe ouvert : groupe existant, demandeur ni membre ni banni.
+allow(U, "join", G, "-") :-
+    request(U, "join", G, "-"),
+    group(G),
+    setting(G, "join", "invite"),
+    invited(G, U),
+    not(member(G, U)),
+    not(banned(G, U)),
+    has_room(G).
+
+allow(U, "join", G, "-") :-
+    request(U, "join", G, "-"),
+    group(G),
+    setting(G, "join", "open"),
+    not(member(G, U)),
+    not(banned(G, U)),
+    has_room(G).
+
+
+% Quitter un groupe : il faut être membre et ne pas être owner.
+allow(U, "leave", G, "-") :- request(U, "leave", G, "-"), member(G, U), not(role(G, U, "owner")).
+
+% Consulter : il faut être membre.
+allow(U, "members", G, "-") :- request(U, "members", G, "-"), member(G, U).
+allow(U, "msgs", G, "-") :- request(U, "msgs", G, "-"), member(G, U).
+allow(U, "states", G, "-") :- request(U, "states", G, "-"), member(G, U).
+
+% Inviter : être membre ; la cible n'est ni membre, ni bannie, ni déjà invitée.
+allow(U, "invite", G, D) :-
+    request(U, "invite", G, D),
+    setting(G, "invite", "all"),
+    member(G, U),
+    not(member(G, D)),
+    not(banned(G, D)),
+    not(invited(G, D)).
+
+allow(U, "invite", G, D) :-
+    request(U, "invite", G, D),
+    setting(G, "invite", "admins"),
+    group_admin(G, U),
+    not(member(G, D)),
+    not(banned(G, D)),
+    not(invited(G, D)).
+
+    
+% Rang des rôles.
+rank("owner", 3).
+rank("admin", 2).
+rank("member", 1).
+
+% Comparer deux rôles selon leur rang.
+higher_role(R1, R2) :-
+    rank(R1, N1),
+    rank(R2, N2),
+    N1 > N2.
+
+% Vérifier si un utilisateur est supérieur à un autre dans le groupe.
+above(G, U1, U2) :-
+    role(G, U1, R1),
+    role(G, U2, R2),
+    higher_role(R1, R2).
+
+% Identifier les administrateurs du groupe.
+group_admin(G, U) :-
+    role(G, U, "owner").
+
+group_admin(G, U) :-
+    role(G, U, "admin").
+
+% Promouvoir : seul le owner peut promouvoir un membre.
+allow(U, "promote", G, D) :-
+    request(U, "promote", G, D),
+    role(G, U, "owner"),
+    role(G, D, "member"),
+    U != D.
+
+% Rétrograder : seul le owner peut rétrograder un admin.
+allow(U, "demote", G, D) :-
+    request(U, "demote", G, D),
+    role(G, U, "owner"),
+    role(G, D, "admin"),
+    U != D.
+
+% Mettre en sourdine : il faut avoir un rang supérieur à celui de la cible.
+allow(U, "mute", G, D) :-
+    request(U, "mute", G, D),
+    member(G, U),
+    member(G, D),
+    above(G, U, D),
+    not(muted(G, D)).
+
+% Retirer la mise en sourdine : seul un owner ou admin peut le faire.
+allow(U, "unmute", G, D) :-
+    request(U, "unmute", G, D),
+    group_admin(G, U),
+    member(G, D),
+    muted(G, D).
+
+% Exclure : le demandeur doit avoir un rang supérieur à la cible.
+allow(U, "kick", G, D) :-
+    request(U, "kick", G, D),
+    member(G, U),
+    member(G, D),
+    above(G, U, D).
+
+% Bannir : seul le owner peut bannir un utilisateur.
+allow(U, "ban", G, D) :-
+    request(U, "ban", G, D),
+    role(G, U, "owner"),
+    role(G, D, "member"),
+    U != D,
+    not(banned(G, D)).
+
+% Débannir : le owner ou un admin peut débannir.
+allow(U, "unban", G, D) :-
+    request(U, "unban", G, D),
+    group_admin(G, U),
+    banned(G, D).
+
+% Modifier les réglages : seul un owner ou admin peut le faire.
+allow(U, "set", G, "-") :-
+    request(U, "set", G, "-"),
+    group_admin(G, U).
+
+    % Test de changement de politique
+
+% Capacité maximale d'un groupe.
+capacity(3).
+
+% Nombre de membres d'un groupe.
+size(G, N) :-
+    group(G),
+    count(U, member(G, U), N).
+
+% Il reste de la place : taille < capacité.
+has_room(G) :-
+    size(G, N),
+    capacity(C),
+    N < C.
+
+% Bloquer / débloquer : seulement un autre compte.
+allow(U, "block", "-", D) :-
+    request(U, "block", "-", D),
+    U != D.
+
+allow(U, "unblock", "-", D) :-
+    request(U, "unblock", "-", D),
+    U != D.
